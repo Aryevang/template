@@ -5,6 +5,12 @@
 -- Treesitter customizations are handled with AstroCore
 -- as nvim-treesitter simply provides a download utility for parsers
 
+-- Use the scoop-installed gcc to compile treesitter parsers
+-- (tree-sitter CLI defaults to cl.exe, which is not installed here)
+local gcc = vim.fn.exepath "gcc"
+if gcc == "" then gcc = "C:/Users/User/scoop/apps/gcc/current/bin/gcc.exe" end
+if vim.fn.executable(gcc) == 1 then vim.env.CC = gcc end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",

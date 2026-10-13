@@ -90,7 +90,7 @@ return {
           function()
             require("snacks.picker").grep {
               layout = {
-                preset = "dropdown",
+                preset = "ivy",
               },
               exclude = { "node_modules" , "obj", "bin" },
             }
