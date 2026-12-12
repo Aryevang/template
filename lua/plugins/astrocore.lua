@@ -48,6 +48,8 @@ return {
         scrolloff = 14,
         tabstop = 4,
         shortmess = { I = false }, -- restore the vanilla Neovim intro screen on startup
+        -- nvim 0.13+: diffopt no longer accepts mixed list+keyed tables; use string form
+        diffopt = "internal,filler,closeoff,algorithm:histogram,indent-heuristic,inline:char,linematch:40",
       },
       g = { -- vim.g.<key>
         -- configure global vim variables (vim.g)
