@@ -47,6 +47,7 @@ return {
         wrap = false, -- sets vim.opt.wrap
         scrolloff = 14,
         tabstop = 4,
+        shortmess = { I = false }, -- restore the vanilla Neovim intro screen on startup
       },
       g = { -- vim.g.<key>
         -- configure global vim variables (vim.g)
@@ -73,11 +74,12 @@ return {
           function()
             require("snacks.picker").files {
               layout = {
-                preset = "dropdown",
+                preset = "vscode",
                 ---@diagnostic disable-next-line: assign-type-mismatch
                 preview = false,
-                width = 0.6, -- 60% of the editor width
-                height = 15, -- approximately 15 items
+                position = "center",
+                -- width = 0.6, -- 60% of the editor width
+                -- height = 0.3, -- approximately 15 items
                 row = 0.5, -- center vertically
                 col = 0.5, -- center horizontally
               },
